@@ -60,7 +60,7 @@ export const ui = {
       'This portfolio is a deliberate exercise: a set of projects designed like real products, each exploring a different architecture — multi-tenancy, CQRS, microservices, real-time analytics, RAG — with technologies distributed intentionally rather than piled into one repo. I want the code to show how I think, not just what I can type.',
     'about.currently': 'Currently',
     'about.currentlyText':
-      'Development Engineer at Atlantic Quantum Innovations · building OrderFlow, a multi-tenant SaaS in .NET 8',
+      'Development Engineer at Atlantic Quantum Innovations · recently shipped OrderFlow, a multi-tenant SaaS on .NET 10',
     'about.education': 'Education',
     'about.educationText':
       'Technologist in Systems Analysis & Development — SENA (2020–2023)',
@@ -126,7 +126,7 @@ export const ui = {
       'Este portafolio es un ejercicio deliberado: un conjunto de proyectos diseñados como productos reales, cada uno explorando una arquitectura distinta — multi-tenancy, CQRS, microservicios, analítica en tiempo real, RAG — con tecnologías distribuidas intencionalmente en lugar de amontonadas en un solo repo. Quiero que el código muestre cómo pienso, no solo lo que sé escribir.',
     'about.currently': 'Actualmente',
     'about.currentlyText':
-      'Ingeniero de Desarrollo en Atlantic Quantum Innovations · construyendo OrderFlow, un SaaS multi-tenant en .NET 8',
+      'Ingeniero de Desarrollo en Atlantic Quantum Innovations · recién terminé OrderFlow, un SaaS multi-tenant en .NET 10',
     'about.education': 'Formación',
     'about.educationText':
       'Tecnólogo en Análisis y Desarrollo de Sistemas de Información — SENA (2020–2023)',
