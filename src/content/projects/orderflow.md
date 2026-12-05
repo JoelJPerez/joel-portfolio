@@ -21,7 +21,7 @@ stack:
   - "Terraform"
   - "AWS"
 github: "https://github.com/JoelJPerez/OrderFlow"
-demo: "https://github.com/JoelJPerez/OrderFlow/blob/master/docs/media/demo.mp4"
+demo: "https://github.com/user-attachments/assets/d1f94197-03b0-40e8-89f2-4f6f5b2d9e65"
 image: "/projects/orderflow.png"
 video:
   webm: "/projects/orderflow.webm"
