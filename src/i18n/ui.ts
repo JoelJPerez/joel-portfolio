@@ -37,6 +37,7 @@ export const ui = {
     'projects.highlights': 'Highlights',
     'projects.viewCode': 'View code ↗',
     'projects.liveDemo': 'Live demo ↗',
+    'projects.playPreview': 'Play preview',
     'projects.status.shipped': 'Shipped',
     'projects.status.in-development': 'In development',
 
@@ -102,6 +103,7 @@ export const ui = {
     'projects.highlights': 'Destacados',
     'projects.viewCode': 'Ver código ↗',
     'projects.liveDemo': 'Demo en vivo ↗',
+    'projects.playPreview': 'Reproducir vista previa',
     'projects.status.shipped': 'Completado',
     'projects.status.in-development': 'En desarrollo',
 

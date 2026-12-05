@@ -1,0 +1,122 @@
+---
+// Project preview: a looping muted video when the project has one, otherwise its screenshot.
+// The video sources are attached from the script below only when they are needed, so the
+// page downloads nothing but the poster until then.
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  title: string;
+  image?: string;
+  video?: { webm: string; mp4: string };
+  lang: Lang;
+}
+
+const { title, image, video, lang } = Astro.props;
+const t = useTranslations(lang);
+const alt = `${title} — interface preview`;
+---
+
+{
+  video ? (
+    <div class="relative" data-project-video>
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster={image}
+        width="1280"
+        height="800"
+        aria-label={alt}
+        class="aspect-[16/10] w-full bg-line object-cover dark:bg-line-dark"
+      >
+        <source data-src={video.webm} type="video/webm" />
+        <source data-src={video.mp4} type="video/mp4" />
+      </video>
+      <button
+        type="button"
+        hidden
+        aria-label={`${t('projects.playPreview')}: ${title}`}
+        class="absolute inset-0 m-auto flex size-14 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/75"
+      >
+        <svg viewBox="0 0 24 24" class="ml-0.5 size-6" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z" />
+        </svg>
+      </button>
+    </div>
+  ) : (
+    image && (
+      <img
+        src={image}
+        alt={alt}
+        width="1200"
+        height="750"
+        loading="lazy"
+        decoding="async"
+        class="aspect-[16/10] w-full object-cover"
+      />
+    )
+  )
+}
+
+<script>
+  const previews = document.querySelectorAll<HTMLElement>('[data-project-video]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const smallScreen = window.matchMedia('(max-width: 639px)');
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+
+  // Browsers fetch the whole file as soon as a source is set, even with preload="none".
+  function attachSources(video: HTMLVideoElement) {
+    if (video.dataset.loaded) return;
+    video.dataset.loaded = 'true';
+    video.querySelectorAll<HTMLSourceElement>('source[data-src]').forEach((source) => {
+      source.src = source.dataset.src!;
+    });
+    video.load();
+  }
+
+  // Reduced motion or data saver: the poster alone, nothing is downloaded.
+  if (previews.length > 0 && !reducedMotion.matches && !saveData) {
+    const videos = [...previews].map((preview) => preview.querySelector('video')!);
+
+    if (smallScreen.matches) {
+      // Small screens: no autoplay; the video loads only if the visitor presses play.
+      previews.forEach((preview) => {
+        const video = preview.querySelector('video')!;
+        const button = preview.querySelector('button')!;
+        video.autoplay = false;
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          button.remove();
+          video.controls = true;
+          attachSources(video);
+          video.play().catch(() => {});
+        });
+      });
+    } else if ('IntersectionObserver' in window) {
+      // Larger screens: load and play when the preview approaches the viewport, pause when it leaves.
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const video = entry.target as HTMLVideoElement;
+            if (entry.isIntersecting) {
+              attachSources(video);
+              video.play().catch(() => {});
+            } else if (video.dataset.loaded) {
+              video.pause();
+            }
+          }
+        },
+        { rootMargin: '200px 0px' },
+      );
+      videos.forEach((video) => observer.observe(video));
+
+      reducedMotion.addEventListener('change', (e) => {
+        if (!e.matches) return;
+        observer.disconnect();
+        videos.forEach((video) => video.pause());
+      });
+    }
+  }
+</script>

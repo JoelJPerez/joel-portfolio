@@ -19,6 +19,9 @@ stack:
   - "Docker"
 github: "https://github.com/JoelJPerez/OrderFlow"
 image: "/projects/orderflow.png"
+video:
+  webm: "/projects/orderflow.webm"
+  mp4: "/projects/orderflow.mp4"
 en:
   tagline: "B2B multi-tenant order management SaaS with Clean Architecture and CQRS."
   challenge: "B2B distributors need a single platform where multiple companies manage products, inventory, and orders — with hard guarantees that one tenant can never see another tenant's data, stock that never oversells under concurrent orders, and analytics that don't slow down day-to-day operations."

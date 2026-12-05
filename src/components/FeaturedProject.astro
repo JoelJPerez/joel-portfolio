@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { useTranslations, type Lang } from '../i18n/ui';
+import ProjectMedia from './ProjectMedia.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -9,7 +10,7 @@ interface Props {
 
 const { project, lang } = Astro.props;
 const t = useTranslations(lang);
-const { title, status, stack, github, demo, image } = project.data;
+const { title, status, stack, github, demo, image, video } = project.data;
 const { tagline, challenge, solution, highlights } = project.data[lang];
 ---
 
@@ -17,17 +18,9 @@ const { tagline, challenge, solution, highlights } = project.data[lang];
   class="rounded-2xl border border-line bg-card p-6 transition-colors sm:p-8 dark:border-line-dark dark:bg-card-dark"
 >
   {
-    image && (
+    (image || video) && (
       <div class="mb-6 overflow-hidden rounded-xl border border-line dark:border-line-dark">
-        <img
-          src={image}
-          alt={`${title} — interface preview`}
-          width="1200"
-          height="750"
-          loading="lazy"
-          decoding="async"
-          class="aspect-[16/10] w-full object-cover"
-        />
+        <ProjectMedia title={title} image={image} video={video} lang={lang} />
       </div>
     )
   }

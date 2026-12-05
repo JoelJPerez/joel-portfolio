@@ -20,6 +20,13 @@ const projects = defineCollection({
     github: z.string().url().optional(),
     demo: z.string().url().optional(),
     image: z.string().optional(), // path under /public, e.g. "/projects/orderflow.png"
+    // Optional looping preview; `image` is used as its poster
+    video: z
+      .object({
+        webm: z.string(), // VP9, e.g. "/projects/orderflow.webm"
+        mp4: z.string(), // H.264 fallback, e.g. "/projects/orderflow.mp4"
+      })
+      .optional(),
     // Localized narrative
     en: localizedContent,
     es: localizedContent,
