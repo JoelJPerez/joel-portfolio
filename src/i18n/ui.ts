@@ -55,12 +55,12 @@ export const ui = {
     'about.p1':
       "I'm a full-stack developer based in Barranquilla, Colombia, working professionally since 2022 across enterprise applications, SaaS platforms, and process automation. My core is the .NET ecosystem — C#, ASP.NET, SQL Server — paired with modern frontends in Angular and React.",
     'about.p2':
-      'At Atlantic Quantum Innovations I build and maintain enterprise systems end to end: backend services, dynamic Angular frontends, advanced SQL Server work, and RPA pipelines with Selenium, Playwright, and AutoHotkey. Before that, I shipped platforms for tourism services and BPO clients, and delivered custom projects as an independent developer.',
+      'I currently work as a .NET Developer at Sysman, building backend features with C#, .NET, and REST APIs on SQL Server and Oracle. Previously, at Atlantic Quantum Innovations, I built and maintained enterprise systems end to end: backend services, dynamic Angular frontends, advanced SQL Server work, and RPA pipelines with Selenium, Playwright, and AutoHotkey. Before that, I shipped platforms for tourism services and BPO clients, and delivered custom projects as an independent developer.',
     'about.p3':
       'This portfolio is a deliberate exercise: a set of projects designed like real products, each exploring a different architecture — multi-tenancy, CQRS, microservices, real-time analytics, RAG — with technologies distributed intentionally rather than piled into one repo. I want the code to show how I think, not just what I can type.',
     'about.currently': 'Currently',
     'about.currentlyText':
-      'Development Engineer at Atlantic Quantum Innovations · recently shipped OrderFlow, a multi-tenant SaaS on .NET 10',
+      '.NET Developer at Sysman · recently shipped OrderFlow, a multi-tenant SaaS on .NET 10',
     'about.education': 'Education',
     'about.educationText':
       'Technologist in Systems Analysis & Development — SENA (2020–2023)',
@@ -121,12 +121,12 @@ export const ui = {
     'about.p1':
       'Soy desarrollador full-stack radicado en Barranquilla, Colombia, con experiencia profesional desde 2022 en aplicaciones empresariales, plataformas SaaS y automatización de procesos. Mi núcleo es el ecosistema .NET — C#, ASP.NET, SQL Server — junto a frontends modernos con Angular y React.',
     'about.p2':
-      'En Atlantic Quantum Innovations construyo y mantengo sistemas empresariales de punta a punta: servicios backend, frontends dinámicos en Angular, trabajo avanzado en SQL Server y pipelines RPA con Selenium, Playwright y AutoHotkey. Antes, desarrollé plataformas para servicios turísticos y clientes BPO, y entregué proyectos a medida como desarrollador independiente.',
+      'Actualmente trabajo como desarrollador .NET en Sysman, construyendo funcionalidades backend con C#, .NET y APIs REST sobre SQL Server y Oracle. Antes, en Atlantic Quantum Innovations, construí y mantuve sistemas empresariales de punta a punta: servicios backend, frontends dinámicos en Angular, trabajo avanzado en SQL Server y pipelines RPA con Selenium, Playwright y AutoHotkey. Antes de eso, desarrollé plataformas para servicios turísticos y clientes BPO, y entregué proyectos a medida como desarrollador independiente.',
     'about.p3':
       'Este portafolio es un ejercicio deliberado: un conjunto de proyectos diseñados como productos reales, cada uno explorando una arquitectura distinta — multi-tenancy, CQRS, microservicios, analítica en tiempo real, RAG — con tecnologías distribuidas intencionalmente en lugar de amontonadas en un solo repo. Quiero que el código muestre cómo pienso, no solo lo que sé escribir.',
     'about.currently': 'Actualmente',
     'about.currentlyText':
-      'Ingeniero de Desarrollo en Atlantic Quantum Innovations · recién terminé OrderFlow, un SaaS multi-tenant en .NET 10',
+      'Desarrollador .NET en Sysman · recién terminé OrderFlow, un SaaS multi-tenant en .NET 10',
     'about.education': 'Formación',
     'about.educationText':
       'Tecnólogo en Análisis y Desarrollo de Sistemas de Información — SENA (2020–2023)',
