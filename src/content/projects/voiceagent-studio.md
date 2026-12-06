@@ -15,6 +15,9 @@ stack:
   - "JWT"
 github: "https://github.com/JoelJPerez/VoiceAgentStudio"
 image: "/projects/voiceagent-studio.png"
+video:
+  webm: "/projects/voiceagent-studio.webm"
+  mp4: "/projects/voiceagent-studio.mp4"
 en:
   tagline: "AI-powered conversational agent platform with campaign management and real-time analytics."
   challenge: "Businesses running outreach campaigns need conversational AI agents they can configure, launch, and monitor without touching code — and without being locked into a single AI provider."
