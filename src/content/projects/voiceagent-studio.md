@@ -14,6 +14,7 @@ stack:
   - "Gemini API"
   - "JWT"
 github: "https://github.com/JoelJPerez/VoiceAgentStudio"
+demo: "https://github.com/JoelJPerez/VoiceAgentStudio/blob/master/docs/media/demo.mp4"
 image: "/projects/voiceagent-studio.png"
 video:
   webm: "/projects/voiceagent-studio.webm"
